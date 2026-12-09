@@ -1,0 +1,3 @@
+[report]
+# Include unexecuted modules in namespace packages such as videotranslator/voice.
+include_namespace_packages = True

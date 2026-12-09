@@ -42,7 +42,7 @@ jobs:
         run: |
           $env:TEMP = $env:RUNNER_TEMP
           $env:TMP = $env:RUNNER_TEMP
-          python -m coverage run --source=. -m unittest discover -s tests -v
+          python -m coverage run --branch --source=. -m unittest discover -s tests -v
 
       - name: Generate Cobertura report
         run: python -m coverage xml --include="video_translator.py,videotranslator/*"

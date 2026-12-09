@@ -24,6 +24,8 @@ The supplied 2026.10.14.18 archive reports a successful real-world GTX 1660 SUPE
 
 ## Safe execution and synthetic media
 
+The regular Windows CI job measures line coverage for `video_translator.py` and `videotranslator/` using the existing offline regression suite. After the suite passes, download `coverage.xml` (Cobertura) from the run's `zeter-coverage` artifact. For coverage of `main`, select the push run with the matching commit SHA. Opt-in FFmpeg scenarios and the packaged executable are verified separately.
+
 Imports do not launch the GUI. Do not call `bootstrap.main()` or instantiate `App` for offline verification: those use real settings and diagnostics. `VideoTranslator` creates a TTS cache in its constructor; offline tests patch `videotranslator.tts.cache.get_tts_cache_dir` to a temporary directory before constructing it. Pipeline tests also mock Whisper, extraction, network requests and checkpoint paths. Changing cwd/TEMP alone does not isolate program-relative state.
 
 `verify_project.py` regenerates navigation documents under `docs/` and Python bytecode. Run it only in an authorized source workspace. On Windows use UTF-8 for the tools and their children:

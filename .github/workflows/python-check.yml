@@ -30,20 +30,30 @@ jobs:
       - name: Install runtime dependencies
         shell: pwsh
         run: |
-          python -m pip install -r requirements.txt -r requirements-optional-ai.txt
+          python -m pip install -r requirements.txt -r requirements-optional-ai.txt "coverage==7.13.4"
           python -m pip check
 
       - name: Compile application, package, tests and tools
         shell: pwsh
         run: python -m compileall -q video_translator.py videotranslator tests tools
 
-      - name: Run offline regression tests
+      - name: Run offline regression tests with coverage
         shell: pwsh
         run: |
           $env:TEMP = $env:RUNNER_TEMP
           $env:TMP = $env:RUNNER_TEMP
-          python -m unittest discover -s tests -v
+          python -m coverage run --source=. -m unittest discover -s tests -v
 
+      - name: Generate Cobertura report
+        run: python -m coverage xml --include="video_translator.py,videotranslator/*"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: zeter-coverage
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 30
 
   package-windows:
     needs: verify
